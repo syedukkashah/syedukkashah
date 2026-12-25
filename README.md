@@ -1,7 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" width="100%" alt="Syed Ukkashah, lettered over the dunes of Arrakis. Four robed figures walk a crest.">
-</picture>
+<img src="assets/header.jpg" width="100%" alt="A caped figure with a golden halo floats before the open maw of a vast sandworm coiling through black space, framed in crumpled gold foil.">
 
 > "Thou shalt not make a machine in the likeness of a human mind."
 
