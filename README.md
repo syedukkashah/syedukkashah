@@ -4,7 +4,7 @@
 </picture>
 
 > *"Thou shalt not make a machine in the likeness of a human mind."
-I study AI at FAST-NUCES in Karachi, so I'm breaking that one daily. Right now I'm working on voice and machine unlearning research.
+
 
 ### What I've pulled out of the sand
 
