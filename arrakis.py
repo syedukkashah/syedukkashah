@@ -26,10 +26,10 @@ THEMES = {
         worm=("#8a5230", "#5c2d1a"), maw="#2a110b", tooth="#f3dcb8"),
     "dark": dict(
         ink="#e8cf9f", soft="#c9ab86",
-        dunes=[("#46566a", "#33455a", "#1d2a3b", "#27384b"),
-               ("#5a6070", "#33404f", "#131d2b", "#1b2838"),
-               ("#77695f", "#38343a", "#0a101a", "#0d141f")],
-        worm=("#8b776a", "#40383a"), maw="#05070c", tooth="#e3cda9"),
+        dunes=[("#c2955a", "#86603a", "#4a3222", "#33241a"),
+               ("#a3743f", "#68482b", "#38261a", "#261b14"),
+               ("#7f5631", "#463021", "#24180f", "#1a130f")],
+        worm=("#a08262", "#3f2f26"), maw="#05070c", tooth="#e3cda9"),
 }
 
 # name: (letter size, lines). Keep each image's alt text in README.md in step.
