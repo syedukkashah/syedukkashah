@@ -1,7 +1,8 @@
-"""Draws the contribution dunes in the profile README into assets/. Standard library only.
+"""Draws the lettering and contribution dunes in the profile README into assets/. Standard library only.
 
     python arrakis.py
 
+text-*.svg  headings and quote in Dune lettering; edit TEXTS to change them
 year-*.svg  public contributions as a dune field, one dune per month for the last
             twelve, with a sandworm surfacing behind the busiest
 """
@@ -17,18 +18,25 @@ OUT = Path(__file__).parent / "assets"
 
 THEMES = {
     "light": dict(
-        soft="#7d472a",
+        ink="#5c2d1a", soft="#7d472a",
         # far to near: lit slope top, lit slope bottom, shadow top, shadow bottom
         dunes=[("#dfa970", "#e8c091", "#b9784a", "#d6a273"),
                ("#d38f51", "#dba36a", "#96522f", "#bd7a4a"),
                ("#c07238", "#a85a2b", "#642d1b", "#7c3b20")],
         worm=("#8a5230", "#5c2d1a"), maw="#2a110b", tooth="#f3dcb8"),
     "dark": dict(
-        soft="#c9ab86",
+        ink="#e8cf9f", soft="#c9ab86",
         dunes=[("#46566a", "#33455a", "#1d2a3b", "#27384b"),
                ("#5a6070", "#33404f", "#131d2b", "#1b2838"),
                ("#77695f", "#38343a", "#0a101a", "#0d141f")],
         worm=("#8b776a", "#40383a"), maw="#05070c", tooth="#e3cda9"),
+}
+
+# name: (letter size, lines). Keep each image's alt text in README.md in step.
+TEXTS = {
+    "quote": (15, ["THOU SHALT NOT MAKE A MACHINE", "IN THE LIKENESS OF A HUMAN MIND"]),
+    "projects": (22, ["WHAT I'VE PULLED", "OUT OF THE SAND"]),
+    "year": (22, ["TWELVE MONTHS OF", "WALKING WITHOUT RHYTHM"]),
 }
 
 # Letters drawn on a 1x1 cell from straight strokes and half circles, after the
@@ -41,7 +49,10 @@ GLYPHS = {
     "E": (1, "M1 0H.5A.5.5 0 0 0 .5 1H1M.42.5H1"),
     "F": (.8, "M.8 0H.4A.4.4 0 0 0 0 .4V1M.25.5H.8"),
     "G": (1, "M1 0H.5A.5.5 0 0 0 .5 1H1V.5H.6"),
+    "H": (.9, "M0 0V1M.9 0V1M0 .5H.9"),
+    "I": (0, "M0 0V1"),
     "J": (.6, "M.6 0V.7A.3.3 0 0 1 0 .7"),
+    "K": (.85, "M0 0V1M.85 0A.6.5 0 0 1 .25.5A.6.5 0 0 1 .85 1"),
     "L": (.75, "M0 0V.5A.5.5 0 0 0 .5 1H.75"),
     "M": (1, "M0 1V0L.5.6L1 0V1"),
     "N": (.9, "M0 1V.45A.45.45 0 0 1 .9.45V1"),
@@ -52,13 +63,20 @@ GLYPHS = {
     "T": (.9, "M0 0H.9M.45 0V1"),
     "U": (.9, "M0 0V.55A.45.45 0 0 0 .9.55V0"),
     "V": (1, "M0 0L.5 1L1 0"),
+    "W": (1.2, "M0 0L.3 1L.6.2L.9 1L1.2 0"),
     "Y": (.9, "M0 0A.45.5 0 0 0 .9 0M.45.5V1"),
+    "'": (0, "M0 0V.3"),
+    " ": (.55, ""),
 }
+
+
+def measure(text, size, gap):
+    return sum(GLYPHS[c][0] * size + gap for c in text) - gap
 
 
 def lettering(text, x, y, size, gap, color, weight, anchor="start"):
     """Text as strokes, because images on GitHub cannot load fonts."""
-    width = sum(GLYPHS[c][0] * size + gap for c in text) - gap
+    width = measure(text, size, gap)
     x -= {"start": 0, "middle": width / 2, "end": width}[anchor]
     out = []
     for c in text:
@@ -97,6 +115,14 @@ def dune(px, py, left, right, base, brink, layer, floor):
              f"C{bx - .9 * brink - .1 * dl:.0f} {floor - .35 * (floor - py):.0f} "
              f"{px + .55 * brink + .1 * dr:.0f} {py + .38 * (floor - py):.0f} {px:.0f} {py:.0f}Z")
     return f'<path d="{body}" fill="url(#lit{layer})"/><path d="{shade}" fill="url(#shade{layer})"/>'
+
+
+def text(t, size, lines):
+    gap, pad, weight = size * .42, 4, size * .125
+    w = math.ceil(max(measure(line, size, gap) for line in lines) + 2 * pad)
+    h = math.ceil(size * (1.75 * len(lines) - .75) + 2 * pad)
+    return svg(w, h, " ".join(lines).capitalize(), "", "".join(
+        lettering(line, pad, pad + i * size * 1.75, size, gap, t["ink"], weight) for i, line in enumerate(lines)))
 
 
 def contributions():
@@ -169,5 +195,7 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     days = contributions()
     for name, theme in THEMES.items():
+        for key, (size, lines) in TEXTS.items():
+            (OUT / f"text-{key}-{name}.svg").write_text(text(theme, size, lines), encoding="utf-8", newline="\n")
         (OUT / f"year-{name}.svg").write_text(year(theme, days), encoding="utf-8", newline="\n")
     print(f"{sum(days.values())} contributions over {len(days)} days")
