@@ -3,7 +3,7 @@
   <img src="assets/hero-light.svg" width="100%" alt="Syed Ukkashah, lettered over the dunes of Arrakis. Four robed figures walk a crest.">
 </picture>
 
-> *"Thou shalt not make a machine in the likeness of a human mind."
+> "Thou shalt not make a machine in the likeness of a human mind."
 
 
 ### What I've pulled out of the sand
