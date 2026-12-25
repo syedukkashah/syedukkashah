@@ -5,16 +5,16 @@
 
 ### What I've pulled out of the sand
 
-| On Arrakis | On GitHub | What it is |
-| :-- | :-- | :-- |
-| The forbidden machine | [llm-from-scratch](https://github.com/syedukkashah/llm-from-scratch) | A 3.19M-parameter GPT in plain PyTorch, trained on Tiny Shakespeare. [Try it](https://huggingface.co/spaces/syedukkashah/llm-from-scratch) |
-| The Voice | [convurl-audit](https://github.com/syedukkashah/convurl-audit) | A reproducible audit of 24 hours of conversational Urdu speech |
-| The Shield Wall | [mcp-security-proxy](https://github.com/syedukkashah/mcp-security-proxy) | A local proxy that guards coding agents against prompt injection. Research prototype |
-| Mentats | [rubiks-cube-decisions](https://github.com/syedukkashah/rubiks-cube-decisions) | Four AI models race to solve the same scrambled Rubik's Cubes |
-| The crysknife | [blotch](https://github.com/syedukkashah/blotch) | A desktop notch for Windows and Linux, written in Blood |
-| The Spacing Guild | [tcp_congestion_control](https://github.com/syedukkashah/tcp_congestion_control) | Seven TCP variants simulated on ns-3, with a React dashboard |
-| The Suk doctor | [clinic-ai](https://github.com/syedukkashah/clinic-ai) | MediFlow: patients book by chat or voice, and staff run the clinic from a dashboard |
-| Contraband from Ix | [kindle-jailbreak](https://github.com/syedukkashah/kindle-jailbreak) | A 2015 Kindle rebuilt around KOReader, manga and film stills |
+| Project | What it is |
+| :-- | :-- |
+| [llm-from-scratch](https://github.com/syedukkashah/llm-from-scratch) | A 3.19M-parameter GPT in plain PyTorch, trained on Tiny Shakespeare. [Try it](https://huggingface.co/spaces/syedukkashah/llm-from-scratch) |
+| [convurl-audit](https://github.com/syedukkashah/convurl-audit) | A reproducible audit of 24 hours of conversational Urdu speech |
+| [mcp-security-proxy](https://github.com/syedukkashah/mcp-security-proxy) | A local proxy that guards coding agents against prompt injection. Research prototype |
+| [rubiks-cube-decisions](https://github.com/syedukkashah/rubiks-cube-decisions) | Four AI models race to solve the same scrambled Rubik's Cubes |
+| [blotch](https://github.com/syedukkashah/blotch) | A desktop notch for Windows and Linux, written in Blood |
+| [tcp_congestion_control](https://github.com/syedukkashah/tcp_congestion_control) | Seven TCP variants simulated on ns-3, with a React dashboard |
+| [clinic-ai](https://github.com/syedukkashah/clinic-ai) | MediFlow: patients book by chat or voice, and staff run the clinic from a dashboard |
+| [kindle-jailbreak](https://github.com/syedukkashah/kindle-jailbreak) | A 2015 Kindle rebuilt around KOReader, manga and film stills |
 
 ### Twelve months of walking without rhythm
 
@@ -23,4 +23,4 @@
   <img src="assets/year-light.svg" width="100%" alt="My last twelve months of GitHub contributions as dunes, one per month. A sandworm rises behind the busiest.">
 </picture>
 
-Each dune is a month of my contributions, redrawn weekly. The worm comes for the busiest one.
+The worm comes for my loudest month of contributions.
