@@ -35,7 +35,6 @@ THEMES = {
 # name: (letter size, lines). Keep each image's alt text in README.md in step.
 TEXTS = {
     "quote": (11, ["THOU SHALT NOT MAKE A MACHINE", "IN THE LIKENESS OF A HUMAN MIND"]),
-    "projects": (16, ["WHAT I'VE PULLED", "OUT OF THE SAND"]),
     "year": (16, ["TWELVE MONTHS OF", "WALKING WITHOUT RHYTHM"]),
 }
 

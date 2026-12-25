@@ -1,9 +1,9 @@
-"""Draws the project list in Forum and Spectral, and writes it into README.md.
+"""Draws the greeting and project list in Forum and Spectral, and writes it into README.md.
 
     pip install fonttools uharfbuzz
     python projects.py
 
-Run it after editing PROJECTS. GitHub strips fonts from Markdown, so each project
+Run it after editing GREETING or PROJECTS. GitHub strips fonts from Markdown, so each project
 is an SVG with its text as outlines, wrapped in a link to the repository.
 """
 
@@ -19,6 +19,8 @@ ROOT = Path(__file__).parent
 OUT = ROOT / "assets" / "projects"
 OWNER = "syedukkashah"
 
+GREETING = ["hi, this is ukkashah,", "and this is what i pulled out of the sand"]
+
 PROJECTS = [
     ("llm-from-scratch", "A 3.19M-parameter GPT in plain PyTorch, trained on Tiny Shakespeare"),
     ("convurl-audit", "A reproducible audit of 24 hours of conversational Urdu speech"),
@@ -31,7 +33,7 @@ PROJECTS = [
 ]
 
 # Two of these fit side by side on a desktop, and one fills a phone at nearly full size.
-WIDTH, HEIGHT = 410, 104
+WIDTH, HEIGHT = 410, 88
 
 # GitHub drops the <picture> element's image out of a link, so the theme switch
 # lives inside the SVG, which follows the color-scheme GitHub sets on the page.
@@ -77,19 +79,35 @@ class Face:
 
 
 def card(name, about, title, body):
-    lines = body.wrap(about, WIDTH - 10)
+    # The narrowest width that adds no line, so no word is stranded on the last one.
+    room = WIDTH - 10
+    count = len(body.wrap(about, room))
+    while len(body.wrap(about, room - 5)) == count and count > 1:
+        room -= 5
+    lines = body.wrap(about, room)
     if len(lines) > 2 or title.width(name) > WIDTH:
         raise SystemExit(f"{name}: text does not fit; shorten it")
-    text = "".join(f'<path class="d" d="{body.path(line, 0, 62 + 23 * i)}"/>' for i, line in enumerate(lines))
+    text = "".join(f'<path class="d" d="{body.path(line, 0, 51 + 20 * i)}"/>' for i, line in enumerate(lines))
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" role="img">'
             f"<title>{html.escape(name)}</title><style>{STYLE}</style>"
             f'<rect class="r" width="{WIDTH - 10}" height="1"/>'
-            f'<path class="n" d="{title.path(name, 0, 35)}"/>{text}</svg>\n')
+            f'<path class="n" d="{title.path(name, 0, 29)}"/>{text}</svg>\n')
+
+
+def greeting(face):
+    width = round(max(map(face.width, GREETING))) + 2
+    height = 34 * len(GREETING)
+    text = "".join(f'<path class="n" d="{face.path(line, 0, 25 + 34 * i)}"/>' for i, line in enumerate(GREETING))
+    return width, (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img">'
+                   f"<title>{html.escape(' '.join(GREETING))}</title><style>{STYLE}</style>{text}</svg>\n")
 
 
 if __name__ == "__main__":
-    title, body = Face("Forum-Regular.ttf", 27), Face("Spectral-Regular.ttf", 16.5)
+    title, body = Face("Forum-Regular.ttf", 21), Face("Spectral-Regular.ttf", 14.5)
     OUT.mkdir(parents=True, exist_ok=True)
+    width, drawing = greeting(Face("Forum-Regular.ttf", 29))
+    (ROOT / "assets" / "greeting.svg").write_text(drawing, encoding="utf-8", newline="\n")
+    heading = f'<h3><img src="assets/greeting.svg" width="{width}" alt="{html.escape(" ".join(GREETING))}"></h3>'
     links = []
     for name, about in PROJECTS:
         (OUT / f"{name}.svg").write_text(card(name, about, title, body), encoding="utf-8", newline="\n")
@@ -100,7 +118,7 @@ if __name__ == "__main__":
             old.unlink()
 
     readme = ROOT / "README.md"
-    block = "<!-- projects -->\n<p>\n" + "\n".join(links) + "\n</p>\n<!-- /projects -->"
+    block = f"<!-- projects -->\n{heading}\n\n<p>\n" + "\n".join(links) + "\n</p>\n<!-- /projects -->"
     page, found = re.subn(r"<!-- projects -->.*<!-- /projects -->", lambda _: block,
                           readme.read_text(encoding="utf-8"), flags=re.S)
     if not found:

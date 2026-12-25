@@ -2,9 +2,9 @@
 
 > <picture><source media="(prefers-color-scheme: dark)" srcset="assets/text-quote-dark.svg"><img src="assets/text-quote-light.svg" width="408" alt="Thou shalt not make a machine in the likeness of a human mind."></picture>
 
-<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/text-projects-dark.svg"><img src="assets/text-projects-light.svg" width="308" alt="What I've pulled out of the sand"></picture></h3>
-
 <!-- projects -->
+<h3><img src="assets/greeting.svg" width="467" alt="hi, this is ukkashah, and this is what i pulled out of the sand"></h3>
+
 <p>
 <a href="https://github.com/syedukkashah/llm-from-scratch"><img src="assets/projects/llm-from-scratch.svg" width="410" alt="llm-from-scratch: A 3.19M-parameter GPT in plain PyTorch, trained on Tiny Shakespeare"></a>
 <a href="https://github.com/syedukkashah/convurl-audit"><img src="assets/projects/convurl-audit.svg" width="410" alt="convurl-audit: A reproducible audit of 24 hours of conversational Urdu speech"></a>
